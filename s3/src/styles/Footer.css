@@ -1,0 +1,14 @@
+#foot {
+    min-height: 200px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--primary);
+    color: var(--secondary);
+    margin-top: 50px;
+    border-top: 1px solid #333333;
+}
+
+#foot h3 {
+    padding-top: 20px;
+    color: var(--accent);
+}
