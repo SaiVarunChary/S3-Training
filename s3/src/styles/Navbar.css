@@ -1,0 +1,67 @@
+.logo img {
+    height: 45px;
+    width: 65px;
+    border-radius: 8px;
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 45px;
+    background-color: var(--primary);
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.Left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 0;
+    flex-shrink: 0;
+}
+
+.company {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--secondary);
+}
+
+.company h6 {
+    margin-top: -10px;
+    color: var(--muted);
+}
+
+.Right {
+    flex-shrink: 0;
+}
+
+.Right ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.Right ul li {
+    color: var(--secondary);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.Right ul li:hover {
+    color: var(--accent);
+}
+
+.button button {
+    background-color: var(--accent);
+    color: var(--primary);
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+}

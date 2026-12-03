@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let selectedSource = "";
+
+
+
+        const trains = [
+            { trainNo: 1, trainname: "Rajadhani", start: "hyderabad", destination: "delhi", slFare: 700, seats: 30, acFare: 2500, },
+            {
+                trainNo: 2,
+                trainname: "Super Fast",
+                start: "guntur",
+                destination: "jk",
+                slFare: 700,
+                acFare: 1500,
+                seats: 50
+            }
+        ]
+        function trainsList() {
+            document.write("<h2> Trains Available</h2>");
+            trains.forEach((i) => {
+                document.write(`train no : ${i.trainNo} <br>
+                train name : ${i.trainname} <br> 
+                start : ${i.start} <br>
+                Destination : ${i.destination} <br>
+                Seats : ${i.seats} <br> SL Fare : ${i.slFare} <br> AC Fare : ${i.acFare}<br> <hr>`)
+            });
+
+
+        }
+        function cheackAvailability() {
+            document.write("<h2>-----Seats Availability-----</h2>")
+            trains.forEach((item) => { document.write(`Train Name : ${item.trainname} <br> Seats : ${item.seats} <br> <hr>`) })
+
+
+        }
+
+        function Source(source) {
+            document.write("<h2>---- Available Trains(Source Based)----</h2>")
+            const result = trains.filter(start => start.start === source)
+
+            if (result.length > 0) {
+
+                result.forEach((item) => document.write(`
+                Train No : ${item.trainNo} <br>
+                Train Name : ${item.trainname} <br>
+                Start : ${item.start} <br>
+                Destination : ${item.destination} <br>
+                 Seats : ${item.seats} <br>
+                SL Fare : ${item.slFare} <br>
+                AC Fare : ${item.acFare} <br>
+                <hr>
+                `))
+
+
+
+            }
+            else {
+                document.write("No trains available")
+            }
+
+
+        }
+
+
+
+        function End(source) {
+            document.write("<h2>----Available Trains(Destination Based)----</h2>")
+            const result = trains.filter((end) => end.destination === source);
+
+            if (result.length > 0) {
+                result.forEach((x) => document.write(`
+                Train No : ${x.trainNo} <br>
+                Train Name : ${x.trainname} <br>
+                Starting : ${x.start} <br>
+                Destination : ${x.destination} <br>
+                AC Fare : ${x.acFare} <br>
+                SL Fare : ${x.slFare} <br>
+                Seats : ${x.seats} <br> <hr>
+                
+                
+                `))
+            }
+            else {
+                document.write("<marque> No trains available <br><hr> </marque>")
+            }
+        }
+        let s_class = "";
+        
+        function selectClass(sclass) {
+            document.write(' <h2> ---- Selected Class ---- </h2>');
+            s_class = sclass.toLowerCase();
+            if (s_class === "ac") {
+                trains.forEach((item) => document.write(` TrainNo : ${item.trainNo} <br> TrainName : ${item.trainname} <br> Class : AC <br> Fare : ${item.acFare} <br><hr>
+
+                `));
+            }
+            else if (s_class === "sleeper") {
+                trains.forEach((item) => document.write(` TrainNo : ${item.trainNo} <br> TrainName : ${item.trainname} <br> Class : Sleeper <br> Fare : ${item.slFare} <br><hr>
+                
+                
+                `));
+
+
+            }
+            else {
+                document.write("Invalid Class");
+            }
+        }
+
+
+        trainsList()
+        cheackAvailability()
+        Source("guntur")
+        End("delhilkkl")
+        selectClass("sleeper")
+
+    </script>
+</body>
+
+</html>

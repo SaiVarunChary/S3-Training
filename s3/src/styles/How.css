@@ -1,0 +1,36 @@
+.main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 80px;
+    background-color: var(--primary);
+    color: var(--secondary);
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.boxes {
+    grid-column: 2;
+    display: flex;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.box {
+    flex: 0 0 auto;
+
+    background: #151619 !important;
+    color: #F5F3EF;
+
+    border: 1px solid #FFC900;
+    padding: 20px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.box:hover {
+    border-color: var(--accent);
+}

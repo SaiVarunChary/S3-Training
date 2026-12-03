@@ -1,0 +1,187 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263244;
+}
+
+header {
+    background: #14243d;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #dbeafe;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+    color: #14243d;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #60a5fa;
+    border-color: #2563eb;
+}
+
+button {
+    background: #2563a8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #174b83;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.danger {
+    background: #dc3545;
+}
+
+.danger:hover {
+    background: #b91c1c;
+}
+
+.copy-btn {
+    background: #16834a;
+    margin-left: 10px;
+}
+
+.copy-btn:hover {
+    background: #116437;
+}
+
+.train-card {
+    border: 1px solid #dbe3ed;
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.train-card h3 {
+    color: #1d4e89;
+    margin-bottom: 10px;
+}
+
+.train-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.train-card select {
+    max-width: 300px;
+}
+
+.message {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.success {
+    color: #16834a;
+}
+
+.error {
+    color: #dc3545;
+}
+
+.muted {
+    color: #64748b;
+}
+
+.pnr-card {
+    background: #f1f5f9;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+footer {
+    background: #14243d;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .train-details {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}

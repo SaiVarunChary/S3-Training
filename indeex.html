@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering System</title>
+</head>
+<body>
+
+<script>
+    const menu = [
+        { id: 1, name: "Biryani", price: 180 },
+        { id: 2, name: "Burger", price: 120 },
+        { id: 3, name: "Pasta", price: 180 },
+        { id: 4, name: "Manchuria", price: 130 },
+        { id: 5, name: "Cold Drink", price: 50 }
+    ];
+
+    let cart = [];
+    let totalBill = 0;
+    let discount = 0;
+    let orderPlaced = false;
+
+    function displayMenu() {
+        document.write("<h2>----------MENU----------</h2>");
+
+        menu.forEach((item) => {
+            document.write(`${item.id}. ${item.name} - Rs.${item.price}/-<br>`);
+        });
+    }
+
+    const selectFood = (id) => {
+        return menu.find((item) => item.id == id);
+    };
+
+    const addToCart = (id) => {
+        const foodItem = selectFood(id);
+
+        if (foodItem) {
+            cart.push(foodItem);
+            document.write(`${foodItem.name} added to cart<br>`);
+        }
+        else {
+            document.write("Food item is not found<br>");
+        }
+    };
+
+    const removeItem = (id) => {
+        const item_to_remove = cart.findIndex(item => item.id === id);
+
+        if (item_to_remove !== -1) {
+            document.write(`${cart[item_to_remove].name} removed from cart...<br>`);
+            cart.splice(item_to_remove, 1);
+        }
+        else {
+            document.write("Food item not found in the cart....<br>");
+        }
+    };
+
+    const viewCart = () => {
+        document.write("<h2>----------CART----------</h2>");
+
+        if (cart.length === 0) {
+            document.write("Cart is Empty<br>");
+            return;
+        }
+
+        cart.forEach((foodItem, index) => {
+            document.write(`${index + 1}. ${foodItem.name} - Rs.${foodItem.price}/-<br>`);
+        });
+    };
+
+    const calculateBill = () => {
+        totalBill = cart.reduce((sum, item) => sum + item.price, 0);
+
+        document.write(`Total Bill: Rs.${totalBill}/-<br>`);
+        return totalBill;
+    };
+
+    const applyCoupon = (couponCode) => {
+        if (couponCode === "FOOD1") {
+            discount = totalBill * 0.10;
+            totalBill -= discount;
+
+            document.write(`10% Discount Applied. Discount: Rs.${discount}<br>`);
+            document.write(`Final Bill: Rs.${totalBill}<br>`);
+        }
+        else if (couponCode === "FOOD2") {
+            discount = totalBill * 0.20;
+            totalBill -= discount;
+
+            document.write(`20% Discount Applied. Discount: Rs.${discount}<br>`);
+            document.write(`Final Bill: Rs.${totalBill}<br>`);
+        }
+        else {
+            document.write("Invalid coupon<br>");
+        }
+    };
+
+    const makePayment = (amount) => {
+        if (amount >= totalBill) {
+            document.write("Payment Successfully..!!<br>");
+            orderPlaced = true;
+        }
+        else {
+            document.write("Payment Failed<br>");
+        }
+    };
+
+    const trackOrder = () => {
+        if (!orderPlaced) {
+            document.write("No active order<br>");
+            return;
+        }
+
+        const orderStatus = [
+            "Order Confirmed",
+            "Preparing Food",
+            "Out for Delivery",
+            "Delivered"
+        ];
+
+        document.write("<h2>----------ORDER STATUS----------</h2>");
+
+        orderStatus.forEach(status => {
+            document.write(`${status}<br>`);
+        });
+    };
+
+    function cancelOrder() {
+        if (!orderPlaced) {
+            document.write("No order to cancel<br>");
+            return;
+        }
+
+        orderPlaced = false;
+        cart = [];
+
+        document.write("Order Cancelled Successfully<br>");
+    }
+
+    displayMenu();
+
+    addToCart(1);
+
+    addToCart(4);
+
+    addToCart(5);
+
+    viewCart();
+
+    calculateBill();
+
+    applyCoupon("FOOD1");
+
+    makePayment(550);
+
+    trackOrder();
+
+    cancelOrder();
+</script>
+
+</body>
+</html>

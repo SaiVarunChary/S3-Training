@@ -1,0 +1,121 @@
+#root {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.boxes {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: 100%;
+    margin-top: 40px;
+}
+.box {
+    background: rgba(12, 30, 49, 0.85);
+    border: 1px solid rgba(120, 170, 210, 0.25);
+    border-radius: 20px;
+    padding: 28px;
+    color: white;
+    min-width: 0;
+    box-sizing: border-box;
+    text-align: justify;
+}
+
+.box h2 {
+    font-size: 21px;
+    margin: 20px 0 14px;
+    color: #f1f5fa;
+}
+
+.box > p:not(:first-child) {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #a8b5c5;
+}
+
+.inside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.inside p {
+    font-size: 12px;
+    color: #a9c9df;
+    background: rgba(60, 105, 140, 0.2);
+    border: 1px solid rgba(100, 150, 190, 0.25);
+    border-radius: 20px;
+    padding: 5px 10px;
+}
+
+.box >p:first-child{
+    text-align: right;
+    margin-bottom:20px;
+        font-family: var(--mono);
+        font-size: 12px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 80px;
+    align-items: center;
+}
+
+.boxes {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.right{
+    text-align: justify;
+    color: white;
+    font-size: 10px;
+}
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 100px;
+    align-items: center;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 50px 55px;
+    box-sizing: border-box;
+}
+.left {
+    text-align: left;
+}
+
+.left h6 {
+    color: #FFC900;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.left p {
+    color: #f1f5fa;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.15;
+    max-width: 550px;
+    text-align: left;
+}
+.right {
+    color: #a8b5c5;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+    text-align: left;
+}

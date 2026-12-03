@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Management System</title>
+</head>
+<body>
+
+<script>
+    let patients = [];
+
+    const doctors = [
+        { id: 1, name: "Dr. Ramesh", specialization: "Cardiologist" },
+        { id: 2, name: "Dr. Priya", specialization: "Dermatologist" },
+        { id: 3, name: "Dr. Kiran", specialization: "Orthopedic" }
+    ];
+
+    let appointment = {};
+    let prescription = "";
+    let billAmount = 0;
+    let paymentStatus = false;
+
+    function patientRegistration(id, name, age, disease) {
+
+        let patient = {
+            id,
+            name,
+            age,
+            disease,
+            history: []
+        };
+
+        patients.push(patient);
+
+        document.write(`${name} registered successfully<br>`);
+    }
+
+    const doctorAvailability = () => {
+
+        document.write("<h2>----- AVAILABLE DOCTORS -----</h2>");
+
+        doctors.forEach((doctor) => {
+            document.write(
+                `${doctor.id}. ${doctor.name} - ${doctor.specialization}<br>`
+            );
+        });
+    };
+
+    const appointmentBooking = (patientId, doctorId, date) => {
+
+        let patient = patients.find(
+            p => p.id === patientId
+        );
+
+        let doctor = doctors.find(
+            d => d.id === doctorId
+        );
+
+        if (patient && doctor) {
+
+            appointment = {
+                patientName: patient.name,
+                doctorName: doctor.name,
+                date
+            };
+
+            document.write(
+                `Appointment Booked for ${patient.name} with ${doctor.name}<br>`
+            );
+        }
+        else {
+            document.write("Patient or Doctor Not Found<br>");
+        }
+    };
+
+    const patientHistory = (patientId) => {
+
+        let patient = patients.find(
+            p => p.id === patientId
+        );
+
+        if (patient) {
+            document.write(`Patient Name: ${patient.name}<br>`);
+            document.write(`Disease: ${patient.disease}<br>`);
+            document.write(`History: ${patient.history.join(", ")}<br>`);
+        }
+        else {
+            document.write("Patient Not Found<br>");
+        }
+    };
+
+    const generatePrescription = (medicine) => {
+
+        prescription = medicine;
+
+        document.write(
+            `Prescription Generated: ${prescription}<br>`
+        );
+    };
+
+    const generateBill = (consultationFee, treatmentFee) => {
+
+        billAmount = consultationFee + treatmentFee;
+
+        document.write(
+            `Total Bill Amount: Rs.${billAmount}/-<br>`
+        );
+
+        return billAmount;
+    };
+
+    const payment = (amount) => {
+
+        if (amount >= billAmount && billAmount > 0) {
+            paymentStatus = true;
+
+            document.write("Payment Successful<br>");
+        }
+        else {
+            document.write("Insufficient Amount<br>");
+        }
+    };
+
+    patientRegistration(
+        101,
+        "Sai",
+        22,
+        "Fever"
+    );
+
+    doctorAvailability();
+
+    appointmentBooking(
+        101,
+        2,
+        "20-11-2026"
+    );
+
+    patientHistory(101);
+
+    generatePrescription(
+        "Paracetamol 500mg Twice Daily"
+    );
+
+    generateBill(
+        500,
+        1000
+    );
+
+    payment(
+        1500
+    );
+
+</script>
+
+</body>
+</html>
